@@ -1,0 +1,299 @@
+/* =============================================
+   DARK SIDEBAR THEME - Kepala & Petugas
+   ============================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* =============================================
+   LAYOUT WRAPPER
+   ============================================= */
+.admin-layout { display: flex; min-height: 100vh; }
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+.sidebar {
+    width: 220px; background: #16213e; flex-shrink: 0;
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; height: 100vh;
+    z-index: 100; overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 20px 20px 16px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #0f3460;
+}
+.sidebar-brand i { font-size: 22px; color: #e74c3c; }
+.sidebar-brand span { font-size: 16px; font-weight: 700; color: #fff; }
+
+.sidebar-user {
+    padding: 16px 20px;
+    border-bottom: 1px solid #0f3460;
+}
+.sidebar-user .user-name { font-size: 13px; font-weight: 600; color: #fff; }
+.sidebar-user .user-role { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+.sidebar-menu { padding: 12px 0; flex: 1; }
+.sidebar-menu a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 20px; font-size: 13px; color: #b0b0c0;
+    text-decoration: none; transition: all .2s;
+    border-left: 3px solid transparent;
+}
+.sidebar-menu a:hover { background: #0f3460; color: #fff; border-left-color: #e74c3c; }
+.sidebar-menu a.active { background: #0f3460; color: #fff; border-left-color: #e74c3c; }
+.sidebar-menu a i { font-size: 15px; width: 18px; text-align: center; }
+
+.sidebar-menu .menu-divider { height: 1px; background: #0f3460; margin: 8px 0; }
+
+.sidebar-logout { padding: 16px 20px; border-top: 1px solid #0f3460; }
+.sidebar-logout form button {
+    display: flex; align-items: center; gap: 10px;
+    background: none; border: none; color: #b0b0c0;
+    font-size: 13px; font-family: 'Poppins', sans-serif;
+    cursor: pointer; padding: 0; transition: color .2s;
+}
+.sidebar-logout form button:hover { color: #e74c3c; }
+
+/* =============================================
+   TOPBAR
+   ============================================= */
+.admin-main { margin-left: 220px; flex: 1; display: flex; flex-direction: column; }
+
+.topbar {
+    background: #16213e; padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #0f3460; position: sticky; top: 0; z-index: 99;
+}
+.topbar-title { font-size: 16px; font-weight: 600; color: #fff; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-user { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #ccc; }
+.topbar-user img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.topbar-user .user-avatar-placeholder { width: 32px; height: 32px; border-radius: 50%; background: #e74c3c; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; font-weight: 600; }
+
+/* =============================================
+   CONTENT AREA
+   ============================================= */
+.admin-content { padding: 28px 32px; flex: 1; }
+
+.content-header { margin-bottom: 24px; }
+.content-header h2 { font-size: 20px; font-weight: 700; color: #fff; }
+.content-header p  { font-size: 13px; color: #888; margin-top: 4px; }
+
+/* =============================================
+   CARDS DASHBOARD
+   ============================================= */
+.dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.dash-cards.row2 { margin-top: 20px; grid-template-columns: repeat(2, 1fr); max-width: 680px; }
+
+.dash-card-dark {
+    background: #16213e; border-radius: 10px; padding: 24px;
+    text-align: center; text-decoration: none; color: inherit;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid #0f3460;
+}
+.dash-card-dark:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+.dash-card-dark i  { font-size: 36px; margin-bottom: 12px; display: block; }
+.dash-card-dark h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+.dash-card-dark p  { font-size: 12px; color: #888; }
+
+/* =============================================
+   ALERTS
+   ============================================= */
+.alert-success-dark { background: #0d2b1a; border: 1px solid #2e7d32; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #4caf50; margin-bottom: 16px; }
+.alert-error-dark   { background: #2b0d0d; border: 1px solid #c0392b; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #e74c3c; margin-bottom: 16px; }
+
+/* =============================================
+   TABLE DARK
+   ============================================= */
+.table-dark-card { background: #16213e; border-radius: 10px; overflow: hidden; border: 1px solid #0f3460; }
+.table-dark-card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-dark-card thead tr { background: #0f3460; }
+.table-dark-card th { padding: 12px 16px; text-align: left; color: #ccc; font-weight: 600; }
+.table-dark-card td { padding: 12px 16px; border-bottom: 1px solid #0f3460; color: #ddd; vertical-align: middle; }
+.table-dark-card tr:last-child td { border-bottom: none; }
+.table-dark-card tr:hover td { background: #1a2a4a; }
+
+/* =============================================
+   FORM DARK
+   ============================================= */
+.form-dark-card { background: #16213e; border-radius: 10px; padding: 24px; border: 1px solid #0f3460; margin-bottom: 24px; }
+.form-dark-card h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 16px; }
+.form-row-dark { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
+.form-row-dark label { display: block; font-size: 12px; color: #aaa; margin-bottom: 4px; }
+.form-row-dark input { width: 100%; padding: 8px 12px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; }
+.form-row-dark input:focus { border-color: #e74c3c; }
+
+/* =============================================
+   BUTTONS DARK
+   ============================================= */
+.btn-dark-primary { padding: 8px 20px; background: #e74c3c; color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none; display: inline-block; transition: background .2s; }
+.btn-dark-primary:hover { background: #c0392b; }
+.btn-dark-success { padding: 6px 16px; background: #27ae60; color: #fff; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-dark-success:hover { background: #1e8449; }
+.btn-dark-info    { padding: 6px 16px; background: #2980b9; color: #fff; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-dark-info:hover { background: #1a6fa0; }
+.btn-dark-danger  { padding: 6px 16px; background: #e74c3c; color: #fff; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; }
+.btn-dark-danger:hover { background: #c0392b; }
+.btn-dark-secondary { padding: 8px 20px; background: #2c3e50; color: #ccc; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-dark-secondary:hover { background: #34495e; }
+
+/* =============================================
+   SEARCH BAR DARK
+   ============================================= */
+.search-dark { display: flex; gap: 10px; margin-bottom: 20px; }
+.search-dark input { flex: 1; padding: 9px 14px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; }
+.search-dark input:focus { border-color: #e74c3c; }
+.search-dark input::placeholder { color: #666; }
+
+/* =============================================
+   TOOLBAR DARK
+   ============================================= */
+.toolbar-dark { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.search-dark-right { display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
+.search-dark-right input { padding: 9px 14px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; width: 260px; }
+.search-dark-right input:focus { border-color: #e74c3c; }
+.search-dark-right input::placeholder { color: #666; }
+
+/* =============================================
+   BADGE
+   ============================================= */
+.badge-dark { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-aktif      { background: #27ae60; color: #fff; }
+.badge-dipinjam   { background: #27ae60; color: #fff; }
+.badge-ditolak    { background: #e74c3c; color: #fff; }
+.badge-dikembalikan { background: #2980b9; color: #fff; }
+.badge-pending    { background: #f39c12; color: #fff; }
+
+/* =============================================
+   COVER & FOTO THUMB
+   ============================================= */
+.cover-thumb-dark { width: 44px; height: 54px; border-radius: 4px; background: #0f3460; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cover-thumb-dark img { width: 100%; height: 100%; object-fit: cover; }
+.foto-thumb-dark { width: 38px; height: 38px; border-radius: 50%; background: #0f3460; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.foto-thumb-dark img { width: 100%; height: 100%; object-fit: cover; }
+.foto-thumb-dark i { color: #aaa; font-size: 18px; }
+
+/* =============================================
+   AKSI ROW
+   ============================================= */
+.aksi-dark { display: flex; gap: 6px; align-items: center; }
+.td-empty-dark { text-align: center; color: #555; padding: 30px; font-size: 13px; }
+
+/* =============================================
+   MODAL DARK
+   ============================================= */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal-dark { background: #16213e; border-radius: 10px; padding: 28px; width: 400px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 1px solid #0f3460; }
+.modal-dark h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 16px; }
+.modal-dark-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.modal-dark-item label { font-size: 11px; color: #888; margin-bottom: 2px; display: block; }
+.modal-dark-item span  { font-size: 13px; color: #ddd; font-weight: 500; }
+.pass-field-dark { display: flex; align-items: center; gap: 8px; }
+.pass-field-dark span { font-size: 13px; color: #ddd; letter-spacing: 2px; }
+.btn-eye-dark { background: none; border: none; cursor: pointer; color: #888; font-size: 14px; }
+.btn-close-dark { width: 100%; padding: 8px; background: #0f3460; border: none; border-radius: 5px; font-size: 13px; font-family: 'Poppins', sans-serif; cursor: pointer; color: #ccc; margin-top: 4px; }
+.btn-close-dark:hover { background: #1a2a4a; }
+
+/* =============================================
+   MODAL FORM DARK (buku)
+   ============================================= */
+.modal-form-dark { background: #16213e; border-radius: 10px; padding: 28px; width: 480px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 1px solid #0f3460; }
+.modal-form-dark h4 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 20px; }
+.form-group-dark { margin-bottom: 14px; }
+.form-group-dark label { display: block; font-size: 12px; color: #aaa; margin-bottom: 4px; font-weight: 500; }
+.form-group-dark input,
+.form-group-dark textarea { width: 100%; padding: 9px 12px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; }
+.form-group-dark input:focus { border-color: #e74c3c; }
+.form-row-2-dark { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-btns-dark { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+/* =============================================
+   TABS DARK (transaksi)
+   ============================================= */
+.tabs-dark { display: flex; gap: 10px; margin-bottom: 20px; }
+.tab-btn-dark { padding: 9px 24px; border-radius: 6px; font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; border: none; transition: all .2s; }
+.tab-btn-dark.active   { background: #e74c3c; color: #fff; }
+.tab-btn-dark.inactive { background: #0f3460; color: #aaa; }
+.tab-btn-dark.inactive:hover { background: #1a2a4a; color: #fff; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* =============================================
+   PROFILE DARK
+   ============================================= */
+.profile-dark-card { background: #16213e; border-radius: 10px; padding: 32px; border: 1px solid #0f3460; }
+.profile-dark-header h2 { font-size: 20px; font-weight: 700; color: #fff; }
+.profile-dark-header p  { font-size: 13px; color: #888; margin-top: 2px; margin-bottom: 20px; }
+.profile-dark-content { display: flex; gap: 36px; align-items: flex-start; }
+.profile-dark-foto { width: 130px; height: 150px; border-radius: 8px; background: #0f3460; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.profile-dark-foto img { width: 100%; height: 100%; object-fit: cover; }
+.profile-dark-foto i { font-size: 56px; color: #555; }
+.profile-dark-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; }
+.profile-dark-item label { font-size: 12px; font-weight: 600; color: #e74c3c; display: block; margin-bottom: 3px; }
+.profile-dark-item span  { font-size: 13px; color: #ddd; }
+.pass-wrap-dark { display: flex; align-items: center; gap: 8px; }
+.pass-wrap-dark span { font-size: 13px; color: #ddd; letter-spacing: 2px; }
+
+/* =============================================
+   EDIT PROFILE DARK
+   ============================================= */
+.edit-dark-card { background: #16213e; border-radius: 10px; padding: 32px; border: 1px solid #0f3460; }
+.edit-dark-foto-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px; }
+.edit-dark-foto-preview { width: 80px; height: 80px; border-radius: 50%; background: #0f3460; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.edit-dark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.edit-dark-field { display: flex; flex-direction: column; gap: 5px; }
+.edit-dark-field label { font-size: 12px; color: #aaa; font-weight: 500; }
+.edit-dark-field input,
+.edit-dark-field select,
+.edit-dark-field textarea { padding: 9px 12px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 6px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; }
+.edit-dark-field input:focus,
+.edit-dark-field select:focus { border-color: #e74c3c; }
+.edit-dark-field select option { background: #1a1a2e; }
+.edit-dark-field textarea { resize: vertical; }
+.edit-dark-btns { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+
+/* =============================================
+   PENGAJUAN & PENGEMBALIAN DARK
+   ============================================= */
+.pj-dark-card { background: #16213e; border-radius: 10px; padding: 28px; border: 1px solid #0f3460; }
+.pj-dark-card h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+.greeting-dark { background: #0f3460; border-radius: 8px; padding: 12px 18px; font-size: 14px; color: #ccc; margin-bottom: 20px; }
+
+/* MODAL PINJAM DARK */
+.modal-pinjam-dark { background: #16213e; border-radius: 16px; padding: 36px 40px; width: 400px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); text-align: center; border: 1px solid #0f3460; }
+.modal-pinjam-dark h4 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+.modal-input-dark { width: 100%; padding: 10px 14px; background: #1a1a2e; border: 1px solid #0f3460; border-radius: 8px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #ddd; outline: none; margin-bottom: 24px; }
+.modal-btns-center { display: flex; gap: 12px; justify-content: center; }
+.denda-info-dark { font-size: 13px; color: #aaa; margin-bottom: 16px; text-align: center; }
+.denda-preview-dark { background: #0d2b1a; border: 1px solid #2e7d32; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #4caf50; margin-bottom: 12px; text-align: center; }
+.denda-notif-dark { font-size: 11px; color: #666; text-align: center; margin-bottom: 20px; }
+
+/* =============================================
+   BUKU TAMBAH DARK
+   ============================================= */
+.tambah-dark-card { background: #16213e; border-radius: 10px; padding: 32px; border: 1px solid #0f3460; }
+.upload-dark-area { width: 240px; min-height: 280px; flex-shrink: 0; border: 2px dashed #0f3460; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #1a1a2e; overflow: hidden; transition: border-color .2s; }
+.upload-dark-area:hover { border-color: #e74c3c; }
+.upload-dark-preview { display: flex; flex-direction: column; align-items: center; padding: 20px; text-align: center; }
+.upload-dark-icon { font-size: 48px; color: #e74c3c; margin-bottom: 12px; }
+.upload-dark-text { font-size: 13px; font-weight: 600; color: #ccc; margin-bottom: 4px; }
+.upload-dark-or   { font-size: 12px; color: #666; margin-bottom: 10px; font-weight: 600; }
+.btn-upload-dark  { padding: 6px 18px; background: #e74c3c; color: #fff; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: inline-block; }
+.upload-dark-note { font-size: 11px; color: #666; line-height: 1.6; }
+.tambah-dark-layout { display: flex; gap: 40px; align-items: flex-start; }
+.tambah-dark-fields { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+/* =============================================
+   FOOTER DARK
+   ============================================= */
+.admin-footer { background: #16213e; border-top: 1px solid #0f3460; padding: 14px 32px; font-size: 12px; color: #555; display: flex; justify-content: space-between; }
+.admin-footer a { color: #e74c3c; text-decoration: none; }
+
+/* =============================================
+   BACK LINK DARK
+   ============================================= */
+.back-link-dark { font-size: 13px; color: #aaa; text-decoration: none; }
+.back-link-dark:hover { color: #e74c3c; }

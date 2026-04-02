@@ -1,0 +1,102 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; color: #333; }
+
+/* =============================================
+   NAVBAR PUBLIK (putih, brand orange)
+   ============================================= */
+nav.navbar-public {
+    background: #fff;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 100;
+}
+.nav-brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: #e67e22; text-decoration: none; }
+.nav-brand i { font-size: 22px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a { padding: 6px 14px; font-size: 13px; color: #555; text-decoration: none; border-radius: 4px; transition: all .2s; }
+.nav-links a:hover, .nav-links a.active { color: #e67e22; }
+.nav-search { background: #3498db; border-radius: 20px; padding: 6px 16px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px; }
+.nav-search input { background: none; border: none; outline: none; color: #fff; font-size: 13px; width: 120px; }
+.nav-search input::placeholder { color: rgba(255,255,255,0.8); }
+.nav-auth { display: flex; gap: 8px; }
+.btn-login { padding: 6px 18px; border: 1px solid #e67e22; color: #e67e22; border-radius: 4px; font-size: 13px; text-decoration: none; transition: all .2s; display: inline-block; }
+.btn-login:hover { background: #e67e22; color: #fff; }
+.btn-register { padding: 6px 18px; background: #e67e22; color: #fff; border-radius: 4px; font-size: 13px; text-decoration: none; transition: all .2s; display: inline-block; }
+.btn-register:hover { background: #d35400; }
+
+/* =============================================
+   NAVBAR ADMIN (orange bg)
+   ============================================= */
+nav.navbar-admin {
+    background: #e67e22;
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+nav.navbar-admin .nav-brand { color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 16px; color: #fff; font-size: 13px; }
+.btn-logout { padding: 6px 16px; background: #fff; color: #e67e22; border-radius: 4px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; }
+.btn-logout:hover { background: #f8f8f8; }
+
+/* =============================================
+   FOOTER PUBLIK
+   ============================================= */
+footer.footer-public { background: #3a3a3a; color: #ccc; padding: 50px 80px 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+.footer-brand p { font-size: 13px; line-height: 1.8; margin-top: 8px; }
+.footer-brand span { color: #e67e22; font-weight: 600; }
+.footer-col h5 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 14px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; font-size: 13px; }
+.footer-col ul li a { color: #ccc; text-decoration: none; transition: color .2s; }
+.footer-col ul li a:hover { color: #e67e22; }
+.footer-col ul li i { margin-right: 6px; color: #e67e22; font-size: 12px; }
+.footer-bottom { background: #e67e22; margin: 0 -80px; padding: 12px 80px; text-align: center; font-size: 12px; color: #fff; }
+
+/* =============================================
+   ALERTS
+   ============================================= */
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #16a34a; margin-bottom: 16px; }
+.alert-error   { background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #dc2626; margin-bottom: 16px; }
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border-radius: 8px; padding: 28px; width: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+.modal h4 { font-size: 15px; font-weight: 600; color: #2c3e50; margin-bottom: 16px; }
+.modal-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.modal-item label { font-size: 11px; color: #888; margin-bottom: 2px; display: block; }
+.modal-item span { font-size: 13px; color: #333; font-weight: 500; }
+.pass-field { display: flex; align-items: center; gap: 8px; }
+.pass-field span { font-size: 13px; color: #333; font-weight: 500; letter-spacing: 2px; }
+.btn-eye { background: none; border: none; cursor: pointer; color: #888; font-size: 14px; }
+.btn-close { width: 100%; padding: 8px; background: #f0f0f0; border: none; border-radius: 5px; font-size: 13px; font-family: 'Poppins', sans-serif; cursor: pointer; margin-top: 4px; }
+.btn-close:hover { background: #e0e0e0; }
+
+/* =============================================
+   BADGE STATUS
+   ============================================= */
+.badge { display: inline-block; padding: 5px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-dipinjam     { background: #2e7d32; color: #fff; }
+.badge-ditolak      { background: #e74c3c; color: #fff; }
+.badge-dikembalikan { background: #2e7d32; color: #fff; }
+
+/* =============================================
+   COMMON BUTTONS
+   ============================================= */
+.btn-hapus { padding: 5px 14px; background: #e74c3c; color: #fff; border: none; border-radius: 4px; font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; }
+.btn-hapus:hover { background: #c0392b; }
+.btn-view { padding: 4px 12px; background: #3498db; color: #fff; border: none; border-radius: 4px; font-size: 12px; font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.btn-view:hover { background: #2980b9; }
+.aksi { display: flex; gap: 6px; align-items: center; }
+.empty { text-align: center; color: #aaa; padding: 20px; font-size: 13px; }
+.denda { color: #e74c3c; font-weight: 600; }

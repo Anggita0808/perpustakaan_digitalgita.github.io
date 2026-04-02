@@ -1,0 +1,308 @@
+/* =============================================
+   PETUGAS - Dashboard & halaman petugas
+   ============================================= */
+body { background: #f5f5f5; min-height: 100vh; }
+
+.petugas-container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+.petugas-container h2 { font-size: 20px; font-weight: 600; color: #2c3e50; margin-bottom: 6px; }
+.petugas-container p.sub { font-size: 13px; color: #888; margin-bottom: 28px; }
+
+.petugas-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.petugas-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .2s, box-shadow .2s;
+    display: block;
+}
+.petugas-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.petugas-card i  { font-size: 36px; margin-bottom: 14px; display: block; }
+.petugas-card h4 { font-size: 15px; font-weight: 600; color: #2c3e50; margin-bottom: 6px; }
+.petugas-card p  { font-size: 12px; color: #888; line-height: 1.6; }
+
+/* =============================================
+   PENGAJUAN
+   ============================================= */
+.pengajuan-wrap { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+.greeting-bar {
+    background: #e8f5e9; border-radius: 8px;
+    padding: 14px 20px; font-size: 14px; font-weight: 500;
+    color: #2d5a2d; margin-bottom: 20px;
+}
+
+.pengajuan-card {
+    background: #fff; border-radius: 12px;
+    padding: 28px 32px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.pengajuan-card h3 { font-size: 16px; font-weight: 700; color: #1b5e20; margin-bottom: 16px; }
+
+.pj-table-wrap { overflow-x: auto; }
+.pj-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pj-table thead tr { background: #c8e6c9; }
+.pj-table th { padding: 10px 14px; text-align: left; color: #1b5e20; font-weight: 600; }
+.pj-table td { padding: 12px 14px; border-bottom: 1px solid #f0f0f0; color: #333; vertical-align: middle; }
+.pj-table tr:last-child td { border-bottom: none; }
+
+.cover-sm { width: 40px; height: 50px; border-radius: 4px; background: #b2dfdb; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+.aksi-pj { display: flex; gap: 8px; align-items: center; }
+
+.btn-tolak {
+    padding: 6px 18px; background: #fff; color: #2e7d32;
+    border: 2px solid #2e7d32; border-radius: 20px;
+    font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif;
+    cursor: pointer; transition: all .2s;
+}
+.btn-tolak:hover { background: #2e7d32; color: #fff; }
+
+.btn-pinjamkan {
+    padding: 6px 18px; background: #2e7d32; color: #fff;
+    border: 2px solid #2e7d32; border-radius: 20px;
+    font-size: 12px; font-weight: 600; font-family: 'Poppins', sans-serif;
+    cursor: pointer; transition: all .2s;
+}
+.btn-pinjamkan:hover { background: #1b5e20; border-color: #1b5e20; }
+
+.badge-dipinjam-sm { background: #2e7d32; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-ditolak-sm  { background: #e74c3c; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+.btn-detail { background: none; border: none; cursor: pointer; color: #555; font-size: 16px; }
+.td-empty { text-align: center; color: #aaa; padding: 20px; font-size: 13px; }
+
+/* =============================================
+   MODAL KONFIRMASI PINJAM
+   ============================================= */
+.modal-pinjam-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.35); z-index: 999;
+    align-items: center; justify-content: center;
+}
+.modal-pinjam-overlay.active { display: flex; }
+
+.modal-pinjam {
+    background: #fff; border-radius: 16px;
+    padding: 36px 40px; width: 400px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    text-align: center;
+}
+.modal-pinjam h4 { font-size: 18px; font-weight: 700; color: #1b5e20; margin-bottom: 20px; }
+.modal-label { display: block; font-size: 12px; color: #555; text-align: left; margin-bottom: 6px; }
+.modal-input {
+    width: 100%; padding: 10px 14px; border: 1px solid #a5d6a7;
+    border-radius: 8px; font-size: 13px; font-family: 'Poppins', sans-serif;
+    background: #f9f9f9; outline: none; margin-bottom: 24px; color: #333;
+}
+.modal-btns { display: flex; gap: 12px; justify-content: center; }
+.btn-nanti {
+    padding: 10px 28px; background: #fff; color: #2e7d32;
+    border: 2px solid #2e7d32; border-radius: 20px;
+    font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-nanti:hover { background: #f0f7f0; }
+.btn-ya-pinjam {
+    padding: 10px 28px; background: #2e7d32; color: #fff;
+    border: 2px solid #2e7d32; border-radius: 20px;
+    font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-ya-pinjam:hover { background: #1b5e20; }
+
+/* =============================================
+   KELOLA BUKU - Daftar
+   ============================================= */
+.buku-wrap { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+.buku-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+
+.btn-tambah-buku {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 22px; background: #2e7d32; color: #fff;
+    border-radius: 8px; font-size: 14px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; text-decoration: none;
+    transition: background .2s;
+}
+.btn-tambah-buku:hover { background: #1b5e20; }
+
+.buku-search { display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
+.buku-search input {
+    padding: 10px 16px; border: 1.5px solid #a5d6a7; border-radius: 8px;
+    font-size: 13px; font-family: 'Poppins', sans-serif; background: #fff;
+    outline: none; width: 280px;
+}
+.buku-search input:focus { border-color: #2e7d32; }
+.btn-cari-buku {
+    padding: 10px 24px; background: #2e7d32; color: #fff;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-cari-buku:hover { background: #1b5e20; }
+
+.buku-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.buku-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.buku-table thead tr { background: #c8e6c9; }
+.buku-table th { padding: 12px 16px; text-align: left; color: #1b5e20; font-weight: 600; }
+.buku-table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; color: #333; vertical-align: middle; }
+.buku-table tr:last-child td { border-bottom: none; }
+
+.aksi-buku { display: flex; gap: 8px; align-items: center; }
+.btn-edit-buku {
+    padding: 6px 20px; background: #2e7d32; color: #fff;
+    border: none; border-radius: 6px; font-size: 12px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-edit-buku:hover { background: #1b5e20; }
+.btn-hapus-buku {
+    padding: 6px 20px; background: #e74c3c; color: #fff;
+    border: none; border-radius: 6px; font-size: 12px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-hapus-buku:hover { background: #c0392b; }
+
+.back-link { font-size: 13px; color: #2e7d32; text-decoration: none; font-weight: 500; }
+.back-link:hover { text-decoration: underline; }
+
+/* =============================================
+   TAMBAH BUKU - Form
+   ============================================= */
+.tambah-wrap { max-width: 860px; margin: 30px auto; padding: 0 20px; }
+.tambah-card { background: #f0f7f0; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+
+.tambah-layout { display: flex; gap: 48px; align-items: flex-start; }
+
+/* Upload area */
+.upload-area {
+    width: 260px; min-height: 300px; flex-shrink: 0;
+    border: 2.5px dashed #2e7d32; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; background: #fff; overflow: hidden;
+    transition: background .2s;
+}
+.upload-area:hover { background: #f0fdf4; }
+.upload-preview { display: flex; flex-direction: column; align-items: center; padding: 24px 16px; text-align: center; }
+.upload-icon { font-size: 52px; color: #2e7d32; margin-bottom: 12px; }
+.upload-text { font-size: 14px; font-weight: 600; color: #2e7d32; margin-bottom: 4px; }
+.upload-or   { font-size: 13px; color: #555; margin-bottom: 10px; font-weight: 600; }
+.btn-upload-file {
+    padding: 7px 20px; background: #2e7d32; color: #fff;
+    border-radius: 6px; font-size: 12px; font-weight: 600;
+    cursor: pointer; margin-bottom: 12px; display: inline-block;
+}
+.upload-note { font-size: 11px; color: #888; line-height: 1.6; }
+
+/* Fields */
+.tambah-fields { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-group label { font-size: 13px; font-weight: 600; color: #1b5e20; }
+.field-group input {
+    padding: 10px 14px; border: 1.5px solid #a5d6a7; border-radius: 8px;
+    font-size: 13px; font-family: 'Poppins', sans-serif; outline: none; background: #fff;
+}
+.field-group input:focus { border-color: #2e7d32; }
+
+.tambah-btns { display: flex; gap: 12px; margin-top: 8px; }
+.btn-kembali-buku {
+    padding: 10px 28px; background: #fff; color: #2e7d32;
+    border: 2px solid #a5d6a7; border-radius: 8px;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    font-family: 'Poppins', sans-serif; transition: all .2s;
+}
+.btn-kembali-buku:hover { border-color: #2e7d32; }
+.btn-tambahkan-buku {
+    padding: 10px 28px; background: #2e7d32; color: #fff;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer;
+}
+.btn-tambahkan-buku:hover { background: #1b5e20; }
+
+/* =============================================
+   PENGEMBALIAN
+   ============================================= */
+.tgl-terlambat { color: #e74c3c; font-weight: 700; }
+
+.btn-hitung-denda {
+    padding: 6px 16px; background: #e74c3c; color: #fff;
+    border: none; border-radius: 20px; font-size: 12px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer; transition: background .2s;
+}
+.btn-hitung-denda:hover { background: #c0392b; }
+
+.btn-konfirmasi-kembali {
+    padding: 6px 16px; background: #2e7d32; color: #fff;
+    border: none; border-radius: 20px; font-size: 12px; font-weight: 600;
+    font-family: 'Poppins', sans-serif; cursor: pointer; transition: background .2s;
+}
+.btn-konfirmasi-kembali:hover { background: #1b5e20; }
+
+.badge-dikembalikan-sm { background: none; color: #2e7d32; font-size: 12px; font-weight: 600; }
+.denda-red { color: #e74c3c; font-weight: 700; }
+
+/* Modal denda */
+.denda-info { font-size: 13px; color: #555; margin-bottom: 16px; text-align: center; }
+.denda-preview {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px;
+    padding: 10px 14px; font-size: 13px; color: #1b5e20;
+    margin-bottom: 12px; text-align: center;
+}
+.denda-notif-info { font-size: 11px; color: #888; text-align: center; margin-bottom: 20px; }
+
+/* =============================================
+   PROFILE - View
+   ============================================= */
+.profile-wrap { max-width: 860px; margin: 30px auto; padding: 0 20px; }
+.profile-card { background: #f0f7f0; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.profile-header h2 { font-size: 22px; font-weight: 700; color: #1b5e20; }
+.profile-header p  { font-size: 14px; color: #888; margin-top: 2px; margin-bottom: 24px; }
+.profile-content { display: flex; gap: 40px; align-items: flex-start; }
+.profile-foto { flex-shrink: 0; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; background: #222; display: flex; align-items: center; justify-content: center; }
+.profile-foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.foto-placeholder i { font-size: 80px; color: #fff; }
+.profile-info-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+.profile-info-item label { font-size: 13px; font-weight: 600; color: #2e7d32; display: block; margin-bottom: 2px; }
+.profile-info-item span  { font-size: 13px; color: #333; }
+.profile-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
+.btn-kembali-profile { font-size: 13px; color: #2e7d32; text-decoration: none; font-weight: 500; }
+.btn-kembali-profile:hover { text-decoration: underline; }
+.btn-edit-profile { padding: 10px 28px; background: #2e7d32; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn-edit-profile:hover { background: #1b5e20; }
+
+/* =============================================
+   PROFILE - Edit
+   ============================================= */
+.profile-edit-wrap { max-width: 760px; margin: 30px auto; padding: 0 20px; }
+.profile-edit-card { background: #f0f7f0; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+
+.edit-foto-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 28px; }
+.edit-foto-preview { width: 80px; height: 80px; border-radius: 50%; background: #ccc; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.btn-upload-foto { padding: 5px 16px; background: #2e7d32; color: #fff; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+.edit-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.edit-field { display: flex; flex-direction: column; gap: 5px; }
+.edit-field label { font-size: 13px; font-weight: 500; color: #333; }
+.edit-field input,
+.edit-field select,
+.edit-field textarea {
+    padding: 10px 14px; border: 1.5px solid #a5d6a7; border-radius: 8px;
+    font-size: 13px; font-family: 'Poppins', sans-serif; outline: none; background: #fff;
+}
+.edit-field input:focus,
+.edit-field select:focus,
+.edit-field textarea:focus { border-color: #2e7d32; }
+.edit-field textarea { resize: vertical; }
+.edit-field-full { grid-column: 1 / -1; }
+
+.edit-btns { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+.btn-kembali-edit { padding: 10px 28px; background: #c8c8c8; color: #555; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn-kembali-edit:hover { background: #b0b0b0; }
+.btn-simpan-edit { padding: 10px 28px; background: #2e7d32; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; }
+.btn-simpan-edit:hover { background: #1b5e20; }
