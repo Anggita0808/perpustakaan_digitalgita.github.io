@@ -3,15 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit Profil - iPerpus</title>
+    <title>Edit Profil - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/anggota.css') }}">
 </head>
 <body>
     <nav class="navbar-admin">
-        <div class="nav-brand"><i class="fas fa-book-open"></i> iPerpus</div>
+        <div class="nav-brand">[PERPUS] Library</div>
         <div class="nav-right">
             <span>{{ Auth::user()->name }} | Anggota</span>
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">
@@ -20,103 +19,72 @@
         </div>
     </nav>
 
-    <div class="profil-anggota-wrap">
-
+    <div style="max-width:860px;margin:24px auto;padding:0 20px;">
         @if (session('wajib_isi'))
-            <div class="alert-wajib">⚠️ {{ session('wajib_isi') }}</div>
+            <div class="alert-error" style="margin-bottom:14px;">{{ session('wajib_isi') }}</div>
         @endif
         @if ($errors->any())
-            <div class="alert-error">{{ $errors->first() }}</div>
+            <div class="alert-error" style="margin-bottom:14px;">{{ $errors->first() }}</div>
         @endif
 
-        <div class="profil-anggota-card">
+        <div style="background:#fff;border:1px solid #b8c8f0;padding:20px;">
+            <h3 style="font-size:14px;font-weight:700;color:#1a2a5e;margin-bottom:16px;border-bottom:2px solid #b8c8f0;padding-bottom:8px;">
+                Form Edit Profil
+            </h3>
             <form method="POST" action="{{ route('anggota.profil.update') }}" enctype="multipart/form-data">
                 @csrf
-
-                {{-- Foto --}}
-                <div class="profil-top">
-                    <div class="profil-foto-wrap" onclick="document.getElementById('fotoInput').click()" style="cursor:pointer;">
-                        @if ($user->foto)
-                            <img src="{{ asset('storage/'.$user->foto) }}" alt="foto" class="profil-foto-img" id="previewImg">
-                        @else
-                            <div class="profil-foto-placeholder" id="previewPlaceholder"><i class="fas fa-user"></i></div>
-                            <img id="previewImg" src="" alt="" class="profil-foto-img" style="display:none;">
-                        @endif
-                    </div>
-                    <div>
-                        <h3 class="profil-nama">{{ $user->username ?? $user->name }}</h3>
-                        <div class="profil-foto-btns">
-                            <label for="fotoInput" class="btn-upload-foto-baru">Upload Foto Baru</label>
-                            <button type="submit" name="hapus_foto" value="1" class="btn-hapus-foto-anggota" onclick="return confirm('Hapus foto?')">Hapus Foto</button>
-                        </div>
-                        <input type="file" name="foto" id="fotoInput" accept="image/*" style="display:none;" onchange="previewFoto(this)">
-                    </div>
-                </div>
-
-                {{-- Fields --}}
-                <div class="profil-form-grid">
-                    <div class="profil-field">
-                        <label>Username*</label>
-                        <input type="text" name="username" value="{{ old('username', $user->username) }}" placeholder="Username" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Nama Lengkap</label>
-                        <input type="text" name="name" value="{{ old('name', $user->name) }}" placeholder="Nama lengkap" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Email*</label>
-                        <input type="email" name="email" value="{{ old('email', $user->email) }}" placeholder="Email" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Nomor Induk*</label>
-                        <input type="text" name="nomer_induk" value="{{ old('nomer_induk', $user->nomer_induk) }}" placeholder="Nomor induk" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>No.tip*</label>
-                        <input type="text" name="no_telp" value="{{ old('no_telp', $user->no_telp) }}" placeholder="No. telepon" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Jenis Kelamin*</label>
-                        <input type="text" name="jenis_kelamin" value="{{ old('jenis_kelamin', $user->jenis_kelamin) }}" placeholder="Laki-laki / Perempuan" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Tanggal lahir*</label>
-                        <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $user->tanggal_lahir) }}" required>
-                    </div>
-                    <div class="profil-field">
-                        <label>Alamat Lengkap*</label>
-                        <textarea name="alamat" rows="3" placeholder="Alamat lengkap" required>{{ old('alamat', $user->alamat) }}</textarea>
-                    </div>
-                    <div class="profil-field">
-                        <label>Kelas & Jurusan*</label>
-                        <input type="text" name="kelas_jurusan" value="{{ old('kelas_jurusan', $user->kelas_jurusan) }}" placeholder="Contoh: XII PPLG 3" required>
-                    </div>
-                </div>
-
-                <div class="profil-action-row">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <tbody>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:180px;">Foto Profile</td>
+                            <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;">
+                                @if($user->foto)
+                                    <img src="{{ asset('storage/'.$user->foto) }}" style="width:60px;height:60px;object-fit:cover;border:1px solid #b8c8f0;margin-bottom:6px;display:block;">
+                                @endif
+                                <input type="file" name="foto" accept="image/*">
+                                <button type="submit" name="hapus_foto" value="1" style="margin-left:10px;padding:4px 12px;background:#c0392b;color:#fff;border:none;font-family:Poppins,sans-serif;font-size:12px;cursor:pointer;" onclick="return confirm('Hapus foto?')">Hapus Foto</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Username *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="username" value="{{ old('username', $user->username) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:180px;">Nama Lengkap *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="name" value="{{ old('name', $user->name) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Email *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="email" name="email" value="{{ old('email', $user->email) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Nomor Induk *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="nomer_induk" value="{{ old('nomer_induk', $user->nomer_induk) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">No. Telp *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="no_telp" value="{{ old('no_telp', $user->no_telp) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Jenis Kelamin *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="jenis_kelamin" value="{{ old('jenis_kelamin', $user->jenis_kelamin) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Tanggal Lahir *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', $user->tanggal_lahir) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Kelas & Jurusan *</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="kelas_jurusan" value="{{ old('kelas_jurusan', $user->kelas_jurusan) }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Alamat *</td>
+                            <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;"><textarea name="alamat" rows="3" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required>{{ old('alamat', $user->alamat) }}</textarea></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top:14px;display:flex;justify-content:space-between;">
                     @if ($user->profil_lengkap)
-                        <a href="{{ route('anggota.profil') }}" class="btn-kembali-profil">Kembali</a>
+                        <a href="{{ route('anggota.profil') }}" class="btn-login">&laquo; Kembali</a>
+                    @else
+                        <span></span>
                     @endif
-                    <button type="submit" class="btn-simpan-profil">Simpan Perubahan</button>
+                    <button type="submit" class="btn-register">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
     </div>
-
-    <script>
-        function previewFoto(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    const img = document.getElementById('previewImg');
-                    const ph  = document.getElementById('previewPlaceholder');
-                    img.src = e.target.result;
-                    img.style.display = 'block';
-                    if (ph) ph.style.display = 'none';
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
 </body>
 </html>

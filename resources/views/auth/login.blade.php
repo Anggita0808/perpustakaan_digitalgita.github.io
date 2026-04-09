@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - iPerpus</title>
+    <title>Login - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
 <body class="auth-body">
     <div class="auth-card">
         <h2>Login</h2>
-        <p class="sub">Masuk ke akun iPerpus Anda</p>
+        <p class="sub">Masuk ke akun Library Anda</p>
 
         @if ($errors->any())
             <div class="error-msg">{{ $errors->first() }}</div>

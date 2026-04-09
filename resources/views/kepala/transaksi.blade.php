@@ -3,9 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Transaksi - iPerpus</title>
+    <title>Transaksi - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/dark.css') }}">
 </head>
 <body>
@@ -13,12 +12,9 @@
     @include('partials.sidebar-kepala')
     <div class="admin-main">
         <div class="topbar">
-            <span class="topbar-title">Transaksi</span>
+            <span class="topbar-title">Data Transaksi</span>
             <div class="topbar-right">
-                <div class="topbar-user">
-                    <div class="user-avatar-placeholder">{{ strtoupper(substr(Auth::user()->name,0,1)) }}</div>
-                    <span>{{ Auth::user()->name }}</span>
-                </div>
+                <span>{{ Auth::user()->name }} | Kepala Perpustakaan</span>
             </div>
         </div>
         <div class="admin-content">
@@ -30,11 +26,21 @@
             <div class="tab-content {{ $tab==='peminjaman'?'active':'' }}" id="tab-peminjaman">
                 <div class="table-dark-card">
                     <table>
-                        <thead><tr><th>Cover</th><th>NIK</th><th>Nama Anggota</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th></tr></thead>
-                        <tbody>
-                            @forelse ($peminjaman as $t)
+                        <thead>
                             <tr>
-                                <td><div class="cover-thumb-dark">@if($t->buku&&$t->buku->cover)<img src="{{ asset('storage/'.$t->buku->cover) }}" alt="">@endif</div></td>
+                                <th>No</th>
+                                <th>NIK</th>
+                                <th>Nama Anggota</th>
+                                <th>Judul Buku</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Jatuh Tempo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($peminjaman as $i => $t)
+                            <tr>
+                                <td>{{ $i+1 }}</td>
                                 <td>{{ $t->user->nomer_induk??'-' }}</td>
                                 <td>{{ $t->user->name??'-' }}</td>
                                 <td>{{ $t->buku->judul??'-' }}</td>
@@ -53,16 +59,27 @@
             <div class="tab-content {{ $tab==='pengembalian'?'active':'' }}" id="tab-pengembalian">
                 <div class="table-dark-card">
                     <table>
-                        <thead><tr><th>Cover</th><th>NIK</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Total Denda</th><th>Status Denda</th><th>Status</th></tr></thead>
-                        <tbody>
-                            @forelse ($pengembalian as $t)
+                        <thead>
                             <tr>
-                                <td><div class="cover-thumb-dark">@if($t->buku&&$t->buku->cover)<img src="{{ asset('storage/'.$t->buku->cover) }}" alt="">@endif</div></td>
+                                <th>No</th>
+                                <th>NIK</th>
+                                <th>Judul Buku</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Tgl Kembali</th>
+                                <th>Total Denda</th>
+                                <th>Status Denda</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($pengembalian as $i => $t)
+                            <tr>
+                                <td>{{ $i+1 }}</td>
                                 <td>{{ $t->user->nomer_induk??'-' }}</td>
                                 <td>{{ $t->buku->judul??'-' }}</td>
                                 <td>{{ \Carbon\Carbon::parse($t->tanggal_pinjam)->format('d/m/Y') }}</td>
                                 <td>{{ $t->tgl_kembali?\Carbon\Carbon::parse($t->tgl_kembali)->format('d/m/Y'):'-' }}</td>
-                                <td>@if($t->total_denda>0)<span style="color:#e74c3c;font-weight:600;">Rp {{ number_format($t->total_denda,0,',','.') }}</span>@else -@endif</td>
+                                <td>@if($t->total_denda>0)<span style="color:#c0392b;font-weight:600;">Rp {{ number_format($t->total_denda,0,',','.') }}</span>@else -@endif</td>
                                 <td>{{ $t->status_denda??'-' }}</td>
                                 <td><span class="badge-dark badge-dikembalikan">Dikembalikan</span></td>
                             </tr>
@@ -74,8 +91,7 @@
                 </div>
             </div>
         </div>
-        <div class="admin-footer"><span>&copy; {{ date('Y') }} iPerpus</span></div>
-    </div>
+</div>
 </div>
 <script>
 function switchTab(tab){

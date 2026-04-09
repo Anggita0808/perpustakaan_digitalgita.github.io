@@ -3,15 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Profil - iPerpus</title>
+    <title>Profil - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/anggota.css') }}">
 </head>
 <body>
     <nav class="navbar-admin">
-        <div class="nav-brand"><i class="fas fa-book-open"></i> iPerpus</div>
+        <div class="nav-brand">[PERPUS] Library</div>
         <div class="nav-right">
             <span>{{ Auth::user()->name }} | Anggota</span>
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">
@@ -20,77 +19,59 @@
         </div>
     </nav>
 
-    <div class="profil-anggota-wrap">
+    <div style="max-width:860px;margin:24px auto;padding:0 20px;">
         @if (session('success'))
-            <div class="alert-success">{{ session('success') }}</div>
+            <div class="alert-success" style="margin-bottom:14px;">{{ session('success') }}</div>
         @endif
 
-        <div class="profil-anggota-card">
-            {{-- Foto + nama + tombol --}}
-            <div class="profil-top">
-                <div class="profil-foto-wrap">
-                    @if ($user->foto)
-                        <img src="{{ asset('storage/'.$user->foto) }}" alt="foto" class="profil-foto-img">
-                    @else
-                        <div class="profil-foto-placeholder"><i class="fas fa-user"></i></div>
-                    @endif
-                </div>
-                <div>
-                    <h3 class="profil-nama">{{ $user->username ?? $user->name }}</h3>
-                    <div class="profil-foto-btns">
-                        <a href="{{ route('anggota.profil.edit') }}" class="btn-upload-foto-baru">Upload Foto Baru</a>
-                        <a href="{{ route('anggota.profil.edit') }}" class="btn-hapus-foto-anggota">Hapus Foto</a>
-                    </div>
-                </div>
-            </div>
+        <div style="background:#fff;border:1px solid #b8c8f0;padding:20px;">
+            <h3 style="font-size:15px;font-weight:700;color:#1a2a5e;margin-bottom:16px;border-bottom:2px solid #b8c8f0;padding-bottom:8px;">
+                Data Profil : {{ $user->username ?? $user->name }}
+            </h3>
 
-            {{-- Form fields (readonly) --}}
-            <div class="profil-form-grid">
-                <div class="profil-field">
-                    <label>Username*</label>
-                    <input type="text" value="{{ $user->username ?? '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Nama Lengkap</label>
-                    <input type="text" value="{{ $user->name }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Email*</label>
-                    <input type="text" value="{{ $user->email }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Nomor Induk*</label>
-                    <input type="text" value="{{ $user->nomer_induk ?? '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>No.tip*</label>
-                    <input type="text" value="{{ $user->no_telp ?? '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Jenis Kelamin*</label>
-                    <input type="text" value="{{ $user->jenis_kelamin ?? '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Tanggal lahir*</label>
-                    <input type="text" value="{{ $user->tanggal_lahir ? \Carbon\Carbon::parse($user->tanggal_lahir)->format('d/m/Y') : '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Alamat Lengkap*</label>
-                    <input type="text" value="{{ $user->alamat ?? '-' }}" readonly>
-                </div>
-                <div class="profil-field">
-                    <label>Kelas & Jurusan*</label>
-                    <input type="text" value="{{ $user->kelas_jurusan ?? '-' }}" readonly>
-                </div>
+            @if($user->foto)
+            <div style="margin-bottom:14px;">
+                <img src="{{ asset('storage/'.$user->foto) }}" alt="foto" style="width:80px;height:80px;object-fit:cover;border:1px solid #b8c8f0;">
             </div>
+            @endif
 
-            <div class="profil-action-row">
-                <a href="{{ route('anggota.profil.edit') }}" class="btn-simpan-profil">Edit Profil</a>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <tbody>
+                    <tr>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:200px;">Username</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->username ?? '-' }}</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:200px;">Nama Lengkap</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->name }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Email</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->email }}</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Nomor Induk</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->nomer_induk ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">No. Telp</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->no_telp ?? '-' }}</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Jenis Kelamin</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->jenis_kelamin ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Tanggal Lahir</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->tanggal_lahir ? \Carbon\Carbon::parse($user->tanggal_lahir)->format('d/m/Y') : '-' }}</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Kelas & Jurusan</td>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->kelas_jurusan ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Alamat</td>
+                        <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->alamat ?? '-' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
+                <a href="{{ route('anggota.dashboard') }}" class="btn-login">&laquo; Kembali</a>
+                <a href="{{ route('anggota.profil.edit') }}" class="btn-register">Edit Profil</a>
             </div>
-        </div>
-
-        <div style="margin-top:16px;">
-            <a href="{{ route('anggota.dashboard') }}" class="db-back">← Kembali ke Dashboard</a>
         </div>
     </div>
 </body>

@@ -13,7 +13,10 @@ class PetugasController extends Controller
 {
     public function dashboard()
     {
-        return view('petugas.dashboard');
+        $totalBuku      = Buku::count();
+        $totalPending   = Pengajuan::where('status', 'pending')->count();
+        $totalDipinjam  = Pengajuan::where('status', 'Dipinjam')->count();
+        return view('petugas.dashboard', compact('totalBuku','totalPending','totalDipinjam'));
     }
 
     public function pengajuan()
@@ -99,7 +102,39 @@ class PetugasController extends Controller
 
         return redirect()->route('petugas.buku')->with('success', 'Buku berhasil ditambahkan.');
     }
+// EDIT BUKU
+public function editBuku($id)
+{
+    $buku = Buku::findOrFail($id);
+    return view('petugas.buku-edit', compact('buku'));
+}
 
+// UPDATE BUKU
+public function updateBuku(Request $request, $id)
+{
+    $buku = Buku::findOrFail($id);
+
+    $data = $request->validate([
+        'kode_buku'    => 'required|string|unique:bukus,kode_buku,' . $id,
+        'judul'        => 'required|string',
+        'penulis'      => 'required|string',
+        'tahun_terbit' => 'required|string',
+        'stok'         => 'required|integer|min:0',
+        'cover'        => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
+    ]);
+
+    if ($request->hasFile('cover')) {
+        // hapus cover lama
+        if ($buku->cover) {
+            Storage::disk('public')->delete($buku->cover);
+        }
+        $data['cover'] = $request->file('cover')->store('covers', 'public');
+    }
+
+    $buku->update($data);
+
+    return redirect()->route('petugas.buku')->with('success', 'Buku berhasil diupdate');
+}
     public function destroyBuku(Buku $buku)
     {
         if ($buku->cover) Storage::disk('public')->delete($buku->cover);

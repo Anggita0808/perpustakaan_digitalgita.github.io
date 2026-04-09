@@ -3,9 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Detail Anggota - iPerpus</title>
+    <title>Detail Anggota - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/dark.css') }}">
 </head>
 <body>
@@ -15,54 +14,64 @@
         <div class="topbar">
             <span class="topbar-title">Detail Anggota</span>
             <div class="topbar-right">
-                <div class="topbar-user">
-                    <div class="user-avatar-placeholder">{{ strtoupper(substr(Auth::user()->name,0,1)) }}</div>
-                    <span>{{ Auth::user()->name }}</span>
-                </div>
+                <span>{{ Auth::user()->name }} | Kepala Perpustakaan</span>
             </div>
         </div>
         <div class="admin-content">
-            <div class="profile-dark-card">
-                <div class="profile-dark-header">
-                    <h2>{{ $user->name }}</h2>
-                    <p>Anggota</p>
-                </div>
-                <div class="profile-dark-content">
-                    <div class="profile-dark-foto">
-                        @if ($user->foto)<img src="{{ asset('storage/'.$user->foto) }}" alt="">
-                        @else<i class="fas fa-user"></i>@endif
-                    </div>
-                    <div class="profile-dark-grid">
-                        <div class="profile-dark-item"><label>Username :</label><span>{{ $user->username ?? '-' }}</span></div>
-                        <div class="profile-dark-item"><label>NIK :</label><span>{{ $user->nomer_induk ?? '-' }}</span></div>
-                        <div class="profile-dark-item"><label>Email :</label><span>{{ $user->email }}</span></div>
-                        <div class="profile-dark-item"><label>Nama Lengkap :</label><span>{{ $user->name }}</span></div>
-                        <div class="profile-dark-item"><label>No Telp :</label><span>{{ $user->no_telp ?? '-' }}</span></div>
-                        <div class="profile-dark-item"><label>Jenis Kelamin :</label><span>{{ $user->jenis_kelamin ?? '-' }}</span></div>
-                        <div class="profile-dark-item"><label>Role :</label><span>Anggota</span></div>
-                        <div class="profile-dark-item"><label>Tanggal Lahir :</label><span>{{ $user->tanggal_lahir ? \Carbon\Carbon::parse($user->tanggal_lahir)->format('d/m/Y') : '-' }}</span></div>
-                        <div class="profile-dark-item"><label>Bergabung :</label><span>{{ $user->created_at->format('d/m/Y') }}</span></div>
-                        <div class="profile-dark-item"><label>Alamat :</label><span>{{ $user->alamat ?? '-' }}</span></div>
-                        <div class="profile-dark-item"><label>Password :</label>
-                            <div class="pass-wrap-dark">
+            <div class="table-dark-card" style="padding:20px;">
+                <h3 style="font-size:15px;font-weight:700;color:#1a2a5e;margin-bottom:16px;border-bottom:2px solid #b8c8f0;padding-bottom:8px;">
+                    Data Anggota : {{ $user->name }}
+                </h3>
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <tbody>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:200px;">Username</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->username ?? '-' }}</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:200px;">NIK / NIS</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->nomer_induk ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Email</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->email }}</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Nama Lengkap</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->name }}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">No Telp</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->no_telp ?? '-' }}</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Jenis Kelamin</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->jenis_kelamin ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Tanggal Lahir</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->tanggal_lahir ? \Carbon\Carbon::parse($user->tanggal_lahir)->format('d/m/Y') : '-' }}</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Bergabung</td>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->created_at->format('d/m/Y') }}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Alamat</td>
+                            <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;">{{ $user->alamat ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Password</td>
+                            <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;">
                                 <span id="passVal">••••••••</span>
-                                <button class="btn-eye-dark" onclick="togglePass()" type="button"><i class="fas fa-eye-slash" id="eyeIcon"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div style="margin-top:24px;">
-                    <a href="{{ route('kepala.anggota') }}" class="btn-dark-secondary">← Kembali</a>
+                                &nbsp;<button class="btn-dark-info" onclick="togglePass()" type="button">[Lihat]</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top:16px;">
+                    <a href="{{ route('kepala.anggota') }}" class="btn-dark-secondary">&laquo; Kembali</a>
                 </div>
             </div>
         </div>
-        <div class="admin-footer"><span>&copy; {{ date('Y') }} iPerpus</span></div>
-    </div>
+</div>
 </div>
 <script>
     const plain = @json($user->plain_password ?? '(tidak tersedia)');
     let visible = false;
-    function togglePass(){visible=!visible;document.getElementById('passVal').textContent=visible?plain:'••••••••';document.getElementById('eyeIcon').className=visible?'fas fa-eye':'fas fa-eye-slash';}
+    function togglePass(){visible=!visible;document.getElementById('passVal').textContent=visible?plain:'••••••••';}
 </script>
 </body>
 </html>

@@ -48,11 +48,16 @@ Route::prefix('petugas')->name('petugas.')->middleware('auth')->group(function (
     Route::get('/pengajuan', [PetugasController::class, 'pengajuan'])->name('pengajuan');
     Route::post('/pengajuan/{pengajuan}/pinjamkan', [PetugasController::class, 'pinjamkan'])->name('pinjamkan');
     Route::post('/pengajuan/{pengajuan}/tolak', [PetugasController::class, 'tolak'])->name('tolak');
-    // Buku
-    Route::get('/buku', [PetugasController::class, 'buku'])->name('buku');
-    Route::get('/buku/tambah', [PetugasController::class, 'tambahBuku'])->name('buku.tambah');
-    Route::post('/buku', [PetugasController::class, 'storeBuku'])->name('buku.store');
-    Route::delete('/buku/{buku}', [PetugasController::class, 'destroyBuku'])->name('buku.destroy');
+   // Buku
+Route::get('/buku', [PetugasController::class, 'buku'])->name('buku');
+Route::get('/buku/tambah', [PetugasController::class, 'tambahBuku'])->name('buku.tambah');
+Route::post('/buku', [PetugasController::class, 'storeBuku'])->name('buku.store');
+
+// ✅ TAMBAHAN INI
+Route::get('/buku/{buku}/edit', [PetugasController::class, 'editBuku'])->name('buku.edit');
+Route::put('/buku/{buku}', [PetugasController::class, 'updateBuku'])->name('buku.update');
+
+Route::delete('/buku/{buku}', [PetugasController::class, 'destroyBuku'])->name('buku.destroy');
     // Pengembalian
     Route::get('/pengembalian', [PetugasController::class, 'pengembalian'])->name('pengembalian');
     Route::post('/pengembalian/{pengajuan}/hitung-denda', [PetugasController::class, 'hitungDenda'])->name('hitung.denda');

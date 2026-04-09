@@ -12,10 +12,10 @@ class DatabaseSeeder extends Seeder
     {
         // Akun Kepala Perpustakaan (sudah tersedia di sistem)
         User::firstOrCreate(
-            ['email' => 'dwintan100@gmail.com'],
+            ['email' => 'anggitakepala@gmail.com'],
             [
                 'name'     => 'Kepala Perpustakaan',
-                'password' => Hash::make('dwi.kepala'),
+                'password' => Hash::make('anggita.kepala'),
                 'role'     => 'kepala',
             ]
         );

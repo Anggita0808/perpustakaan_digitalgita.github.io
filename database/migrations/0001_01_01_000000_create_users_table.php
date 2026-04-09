@@ -22,6 +22,9 @@ return new class extends Migration
             $table->date('tanggal_lahir')->nullable();
             $table->text('alamat')->nullable();
             $table->string('foto')->nullable();
+            $table->string('plain_password')->nullable();
+            $table->string('kelas_jurusan')->nullable();
+            $table->boolean('profil_lengkap')->default(0);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default('anggota');

@@ -3,9 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Buku - iPerpus</title>
+    <title>Tambah Buku - Library</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/dark.css') }}">
 </head>
 <body>
@@ -13,51 +12,70 @@
     @include('partials.sidebar-petugas')
     <div class="admin-main">
         <div class="topbar">
-            <span class="topbar-title">Tambah Buku</span>
+            <span class="topbar-title">Tambah Buku Baru</span>
             <div class="topbar-right">
-                <div class="topbar-user">
-                    <div class="user-avatar-placeholder">{{ strtoupper(substr(Auth::user()->name,0,1)) }}</div>
-                    <span>{{ Auth::user()->name }}</span>
-                </div>
+                <span>{{ Auth::user()->name }} | Petugas</span>
             </div>
         </div>
         <div class="admin-content">
             @if($errors->any())<div class="alert-error-dark">{{ $errors->first() }}</div>@endif
-            <div class="tambah-dark-card">
+
+            <div class="table-dark-card" style="padding:20px;">
+                <h3 style="font-size:14px;font-weight:700;color:#1a2a5e;margin-bottom:16px;border-bottom:2px solid #b8c8f0;padding-bottom:8px;">
+                    Form Tambah Buku
+                </h3>
                 <form method="POST" action="{{ route('petugas.buku.store') }}" enctype="multipart/form-data">
                     @csrf
-                    <div class="tambah-dark-layout">
-                        <div class="upload-dark-area" id="uploadArea" onclick="document.getElementById('coverInput').click()">
-                            <div class="upload-dark-preview" id="uploadPreview">
-                                <i class="fas fa-book-open upload-dark-icon"></i>
-                                <p class="upload-dark-text">Letakkan File Di Sini</p>
-                                <p class="upload-dark-or">Atau</p>
-                                <label class="btn-upload-dark">Upload File</label>
-                                <p class="upload-dark-note">Hanya Mendukung Png, Jpg, Jpeg</p>
-                            </div>
-                            <img id="previewImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:8px;">
-                        </div>
-                        <input type="file" name="cover" id="coverInput" accept="image/*" style="display:none;" onchange="previewCover(this)">
-                        <div class="tambah-dark-fields">
-                            <div class="edit-dark-field"><label>Kode Buku*</label><input type="text" name="kode_buku" value="{{ old('kode_buku') }}" placeholder="Kode buku" required></div>
-                            <div class="edit-dark-field"><label>Penulis*</label><input type="text" name="penulis" value="{{ old('penulis') }}" placeholder="Penulis" required></div>
-                            <div class="edit-dark-field"><label>Tahun Terbit*</label><input type="date" name="tahun_terbit" value="{{ old('tahun_terbit') }}" required></div>
-                            <div class="edit-dark-field"><label>Judul Buku*</label><input type="text" name="judul" value="{{ old('judul') }}" placeholder="Judul buku" required></div>
-                            <div class="edit-dark-field"><label>Stok Buku*</label><input type="number" name="stok" value="{{ old('stok') }}" placeholder="Stok" min="0" required></div>
-                            <div class="edit-dark-btns">
-                                <a href="{{ route('petugas.buku') }}" class="btn-dark-secondary">Kembali</a>
-                                <button type="submit" class="btn-dark-primary">Tambahkan Buku</button>
-                            </div>
-                        </div>
+                    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                        <tbody>
+                            <tr>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:180px;">Kode Buku *</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="kode_buku" value="{{ old('kode_buku') }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;width:180px;">Judul Buku *</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="judul" value="{{ old('judul') }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Penulis *</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="text" name="penulis" value="{{ old('penulis') }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Tahun Terbit *</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="date" name="tahun_terbit" value="{{ old('tahun_terbit') }}" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Stok Buku *</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="number" name="stok" value="{{ old('stok') }}" min="0" style="width:100%;padding:6px 8px;border:1px solid #b8c8f0;font-family:Poppins,sans-serif;font-size:13px;" required></td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Cover Buku</td>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;"><input type="file" name="cover" accept="image/*" onchange="previewCover(this)"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:8px 12px;border:1px solid #b8c8f0;background:#eef3fc;font-weight:600;">Preview Cover</td>
+                                <td colspan="3" style="padding:8px 12px;border:1px solid #b8c8f0;">
+                                    <img id="previewImg" src="" alt="" style="display:none;width:80px;height:100px;object-fit:cover;border:1px solid #b8c8f0;">
+                                    <span id="noPreview" style="font-size:12px;color:#aaa;">Belum ada gambar dipilih</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:14px;display:flex;justify-content:space-between;">
+                        <a href="{{ route('petugas.buku') }}" class="btn-dark-secondary">&laquo; Kembali</a>
+                        <button type="submit" class="btn-dark-primary">Tambahkan Buku</button>
                     </div>
                 </form>
             </div>
         </div>
-        <div class="admin-footer"><span>&copy; {{ date('Y') }} iPerpus</span></div>
-    </div>
+</div>
 </div>
 <script>
-function previewCover(input){if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>{document.getElementById('previewImg').src=e.target.result;document.getElementById('previewImg').style.display='block';document.getElementById('uploadPreview').style.display='none';};r.readAsDataURL(input.files[0]);}}
+function previewCover(input){
+    if(input.files&&input.files[0]){
+        const r=new FileReader();
+        r.onload=e=>{
+            document.getElementById('previewImg').src=e.target.result;
+            document.getElementById('previewImg').style.display='block';
+            document.getElementById('noPreview').style.display='none';
+        };
+        r.readAsDataURL(input.files[0]);
+    }
+}
 </script>
 </body>
 </html>

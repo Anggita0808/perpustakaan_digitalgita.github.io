@@ -12,7 +12,11 @@ class KepalaController extends Controller
 {
     public function dashboard()
     {
-        return view('kepala.dashboard');
+        $totalAnggota = User::where('role', 'anggota')->count();
+        $totalBuku    = Buku::count();
+        $totalDipinjam = Transaksi::where('status', 'Dipinjam')->count();
+        $totalPetugas = User::where('role', 'petugas')->count();
+        return view('kepala.dashboard', compact('totalAnggota','totalBuku','totalDipinjam','totalPetugas'));
     }
 
     // ── PETUGAS ──────────────────────────────────────────

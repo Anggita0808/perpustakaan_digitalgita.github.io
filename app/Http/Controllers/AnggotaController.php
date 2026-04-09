@@ -25,7 +25,10 @@ class AnggotaController extends Controller
 
     public function dashboard()
     {
-        return view('anggota.dashboard');
+        $sedangDipinjam  = Pengajuan::where('user_id', Auth::id())->where('status', 'Dipinjam')->count();
+        $pengajuanPending = Pengajuan::where('user_id', Auth::id())->where('status', 'pending')->count();
+        $totalDikembalikan = Pengajuan::where('user_id', Auth::id())->where('status', 'Dikembalikan')->count();
+        return view('anggota.dashboard', compact('sedangDipinjam','pengajuanPending','totalDikembalikan'));
     }
 
     // ── PROFIL ──────────────────────────────────────────
